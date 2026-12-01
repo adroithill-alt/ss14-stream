@@ -1,0 +1,8 @@
+services:
+  ss14:
+    build: .
+    ports: ["6080:6080"]
+    shm_size: "1gb"
+    environment:
+      SS14_USERNAME: Player
+    volumes: ["./ss14:/ss14"]
