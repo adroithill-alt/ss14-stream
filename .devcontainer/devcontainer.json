@@ -1,0 +1,9 @@
+{
+  "name": "SS14 Starlight (browser stream)",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "containerEnv": { "SS14_DIR": "${containerWorkspaceFolder}/ss14", "SS14_USERNAME": "Player" },
+  "forwardPorts": [6080],
+  "portsAttributes": { "6080": { "label": "SS14 (open this)", "onAutoForward": "openBrowser" } },
+  "postAttachCommand": "nohup /usr/local/bin/start.sh > /tmp/start.log 2>&1 &",
+  "hostRequirements": { "cpus": 4, "memory": "8gb" }
+}
